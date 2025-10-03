@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}شیفت‌های باز{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">شیفت‌های باز</h2>
+
+<div class="row">
+    {% for shift in shifts %}
+        <div class="col-md-6">
+            <div class="card box-shadow-hover p-3">
+                <h4>{{ shift.pharmacy.name }}</h4>
+                <p><strong>آدرس:</strong> {{ shift.pharmacy.address }}</p>
+                <p><strong>شروع:</strong> {{ shift.start|date:"Y/m/d H:i" }}</p>
+                <p><strong>پایان:</strong> {{ shift.end|date:"Y/m/d H:i" }}</p>
+                <p><strong>تعداد جایگاه:</strong> {{ shift.slots }}</p>
+                <form method="POST" action="{% url 'pharmacies:reserve_shift' shift.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-custom">رزرو این شیفت</button>
+                </form>
+            </div>
+        </div>
+    {% empty %}
+        <p>هیچ شیفت بازی موجود نیست.</p>
+    {% endfor %}
+</div>
+{% endblock %}

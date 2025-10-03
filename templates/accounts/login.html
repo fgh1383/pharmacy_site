@@ -1,0 +1,29 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}ورود | وبسایت داروخانه{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card box-shadow-hover p-4">
+                <h2 class="text-center mb-4">ورود به حساب کاربری</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label">نام کاربری یا ایمیل</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">رمز عبور</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100">ورود</button>
+                </form>
+                <p class="text-center mt-3">حساب کاربری ندارید؟ <a href="{% url 'accounts:register' %}">ثبت‌نام</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

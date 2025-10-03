@@ -1,0 +1,49 @@
+{% extends "base/base.html" %}
+
+{% block title %}داشبورد داروساز{% endblock %}
+
+{% block hero %}
+<div class="mt-4">
+    <h2 class="fw-bold">داشبورد داروساز</h2>
+    <p class="text-muted">شیفت‌های رزرو شده و وضعیت آن‌ها را اینجا مدیریت کنید.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+    <!-- بخش شیفت‌های رزرو شده -->
+    <div class="col-lg-12">
+        <div class="card shadow-sm p-3">
+            <h4 class="fw-bold mb-3">شیفت‌های رزرو شده</h4>
+            {% if reserved_shifts %}
+                <ul class="list-group">
+                    {% for shift in reserved_shifts %}
+                        <li class="list-group-item d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><strong>{{ shift.pharmacy.name }}</strong></span>
+                                <span class="badge {% if shift.status == shift.STATUS_OPEN %}bg-success{% elif shift.status == shift.STATUS_RESERVED %}bg-warning{% else %}bg-secondary{% endif %}">
+                                    {% if shift.status == shift.STATUS_OPEN %}باز{% elif shift.status == shift.STATUS_RESERVED %}رزرو شده{% else %}بسته{% endif %}
+                                </span>
+                            </div>
+                            <div class="mt-2">
+                                <small><strong>شروع:</strong> {{ shift.start|date:"Y/m/d H:i" }}</small><br>
+                                <small><strong>پایان:</strong> {{ shift.end|date:"Y/m/d H:i" }}</small>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">هیچ شیفت رزرو شده‌ای وجود ندارد. <a href="{% url 'pharmacies:available_shifts' %}">مشاهده شیفت‌های باز</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    console.log("داشبورد داروساز لود شد");
+</script>
+{% endblock %}

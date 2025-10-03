@@ -1,0 +1,187 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه کاریابی داروسازان</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- FontAwesome برای آیکون‌های بیشتر -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f8f9fa;
+        }
+        /* بخش هِرو */
+        .hero {
+            background: linear-gradient(135deg, #4e4376, #2b5876);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .btn-custom {
+            background-color: #4e4376;
+            color: white;
+            border-radius: 30px;
+            padding: 10px 25px;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #2b5876;
+        }
+        /* کارت‌ها */
+        .box-shadow-hover:hover {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+            transition: 0.3s ease-in-out;
+        }
+        /* بخش ویژگی‌ها */
+        .feature-card {
+            transition: 0.3s;
+            border: none;
+            border-radius: 15px;
+            padding: 30px;
+            background: white;
+        }
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .feature-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        /* انیمیشن اسکرول */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-in-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* فوتر */
+        footer {
+            background: #2b5876;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- هِرو -->
+<section class="hero">
+    <div class="container">
+        <h1>سامانه کاریابی داروسازان</h1>
+        <p>ارتباط سریع و امن بین داروخانه‌ها و داروسازان برای مدیریت شیفت‌ها</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg me-2">ثبت‌نام</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-custom btn-lg">ورود</a>
+        {% else %}
+            <a href="{% url 'pharmacies:available_shifts' %}" class="btn btn-light btn-lg">مشاهده شیفت‌ها</a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ویژگی‌ها -->
+<div class="container mt-5">
+  <div class="row text-center g-4">
+
+    <div class="col-md-4 mb-4 reveal">
+      <div class="feature-card">
+        <i class="fas fa-calendar-alt text-primary"></i>
+        <h4 class="mt-3 fw-bold">مدیریت شیفت</h4>
+        <p>داروخانه‌ها می‌توانند شیفت‌های خود را به سادگی ثبت و مدیریت کنند.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4 reveal">
+      <div class="feature-card">
+        <i class="fas fa-search text-success"></i>
+        <h4 class="mt-3 fw-bold">جستجوی سریع</h4>
+        <p>داروسازان می‌توانند شیفت‌های موجود را سریع جستجو کرده و درخواست همکاری بدهند.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4 reveal">
+      <div class="feature-card">
+        <i class="fas fa-lock text-danger"></i>
+        <h4 class="mt-3 fw-bold">امن و مطمئن</h4>
+        <p>پنل کاربری امن، احراز هویت و تجربه کاربری روان برای همه کاربران.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- آخرین شیفت‌ها -->
+<div class="container mt-5">
+    <h3 class="mb-4 fw-bold">آخرین شیفت‌های ثبت‌شده</h3>
+    <div class="row g-4">
+        {% for shift in shifts %}
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="card box-shadow-hover h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ shift.pharmacy.name }}</h5>
+                        <p class="card-text"><strong>شروع:</strong> {{ shift.start|date:"Y/m/d H:i" }}</p>
+                        <p class="card-text"><strong>پایان:</strong> {{ shift.end|date:"Y/m/d H:i" }}</p>
+                        <a href="{% url 'pharmacies:available_shifts' %}" class="btn btn-custom">مشاهده شیفت‌ها</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">فعلاً هیچ شیفتی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- درباره ما -->
+<section class="container mt-5 p-5 bg-white rounded shadow-sm reveal">
+    <h3 class="fw-bold mb-3">درباره ما</h3>
+    <p class="lead">سامانه کاریابی داروسازان یک پلتفرم پیشرفته است که ارتباط بین داروخانه‌ها و داروسازان را ساده و سریع می‌کند. هدف ما ارائه بستری امن، آسان و حرفه‌ای برای مدیریت شیفت‌هاست.</p>
+</section>
+
+<!-- فوتر -->
+<footer>
+    <p>© 2025 سامانه کاریابی داروسازان | طراحی شده با ❤️</p>
+</footer>
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script>
+    // Reveal Animation
+    function reveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+</script>
+</body>
+</html>

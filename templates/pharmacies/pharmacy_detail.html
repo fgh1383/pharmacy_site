@@ -1,0 +1,27 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ pharmacy.name }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-3">
+      <h4 class="mb-2">{{ pharmacy.name }}</h4>
+      <p class="text-muted mb-1">آدرس: {{ pharmacy.address }}</p>
+      <p class="text-muted mb-1">تلفن: {{ pharmacy.phone }}</p>
+      <p class="text-muted mb-1">شهر: {{ pharmacy.city }}</p>
+      <hr>
+      <h6>توضیحات</h6>
+      <p class="text-muted">{{ pharmacy.description|default:"بدون توضیحات" }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>عملیات</h6>
+      <a href="{% url 'shift_list' %}?pharmacy={{ pharmacy.id }}" class="btn btn-primary w-100 mb-2">مشاهده شیفت‌های این داروخانه</a>
+      {% if request.user.is_staff %}
+        <a href="#" class="btn btn-outline-secondary w-100">ویرایش داروخانه</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

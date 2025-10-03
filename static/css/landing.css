@@ -1,0 +1,33 @@
+.hero-section {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 80px 20px;
+    border-radius: 12px;
+}
+
+.hero-section h2 {
+    font-size: 2.8rem;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+}
+
+.landing-features .feature-icon {
+    width: 80px;
+    height: 80px;
+}
+
+.landing-features h4 {
+    color: #333;
+}
+
+.landing-features p {
+    color: #555;
+}
+.landing-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+}

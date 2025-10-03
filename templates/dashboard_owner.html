@@ -1,0 +1,72 @@
+{% extends "base/base.html" %}
+
+{% block title %}داشبورد صاحب داروخانه{% endblock %}
+
+{% block hero %}
+<div class="mt-4">
+    <h2 class="fw-bold">داشبورد صاحب داروخانه</h2>
+    <p class="text-muted">مدیریت داروخانه‌ها و شیفت‌های خود را از اینجا انجام دهید.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+    <!-- بخش داروخانه‌ها -->
+    <div class="col-lg-6">
+        <div class="card shadow-sm p-3">
+            <h4 class="fw-bold mb-3">داروخانه‌های من</h4>
+            {% if pharmacies %}
+                <ul class="list-group">
+                    {% for pharmacy in pharmacies %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ pharmacy.name }}
+                            <span>
+                                <a href="{% url 'pharmacies:create_shift' pharmacy.id %}" class="btn btn-sm btn-success">ایجاد شیفت</a>
+                                <a href="#" class="btn btn-sm btn-secondary">ویرایش</a>
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">هنوز داروخانه‌ای ثبت نکرده‌اید. <a href="{% url 'pharmacies:create_pharmacy' %}">ثبت داروخانه جدید</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- بخش شیفت‌ها -->
+    <div class="col-lg-6">
+        <div class="card shadow-sm p-3">
+            <h4 class="fw-bold mb-3">شیفت‌های شما</h4>
+            {% if shifts %}
+                <ul class="list-group">
+                    {% for shift in shifts %}
+                        <li class="list-group-item">
+                            <strong>{{ shift.pharmacy.name }}</strong><br>
+                            <small>شروع: {{ shift.start|date:"Y/m/d H:i" }}</small><br>
+                            <small>پایان: {{ shift.end|date:"Y/m/d H:i" }}</small><br>
+                            وضعیت: 
+                            {% if shift.status == shift.STATUS_OPEN %}
+                                <span class="badge bg-success">باز</span>
+                            {% elif shift.status == shift.STATUS_RESERVED %}
+                                <span class="badge bg-warning">رزرو شده</span>
+                            {% else %}
+                                <span class="badge bg-secondary">بسته</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">هیچ شیفتی ثبت نشده است.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    console.log("داشبورد صاحب داروخانه لود شد");
+</script>
+{% endblock %}

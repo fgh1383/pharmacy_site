@@ -1,0 +1,37 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}صفحه اصلی | داروخانه آنلاین{% endblock %}
+
+{% block hero %}
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">پلتفرم جامع داروخانه‌ها و داروسازان</h1>
+        <p class="lead text-muted">مدیریت شیفت‌ها، ارتباط سریع و کارآمد برای بهترین تجربه کاری</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-success btn-lg mx-2">ثبت‌نام</a>
+        <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-lg mx-2">ورود</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="landing-features mt-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <img src="{% static 'images/feature1.svg' %}" alt="مدیریت شیفت" class="feature-icon">
+            <h4 class="fw-bold mt-3">مدیریت شیفت‌ها</h4>
+            <p>برنامه‌ریزی و مدیریت شیفت‌ها بدون دردسر.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <img src="{% static 'images/feature2.svg' %}" alt="ارتباط سریع" class="feature-icon">
+            <h4 class="fw-bold mt-3">ارتباط سریع</h4>
+            <p>ارتباط مستقیم داروخانه‌ها و داروسازان.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <img src="{% static 'images/feature3.svg' %}" alt="تجربه کاری بهتر" class="feature-icon">
+            <h4 class="fw-bold mt-3">تجربه کاری بهتر</h4>
+            <p>یک پلتفرم کامل برای مدیریت حرفه‌ای.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<h2>آیا مطمئن هستید که می‌خواهید این شیفت را حذف کنید؟</h2>
+<p>{{ shift }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">حذف</button>
+    <a href="{% url 'pharmacies:shift_list' %}" class="btn btn-secondary">لغو</a>
+</form>
+{% endblock %}

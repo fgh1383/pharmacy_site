@@ -1,0 +1,37 @@
+{% extends 'base/base.html' %}
+{% block title %}داشبورد - PharmaShift{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-3 mb-3">
+    <div class="card p-3">
+      <h6 class="mb-2">پروفایل</h6>
+      <p class="small text-muted mb-1">نام کاربری</p>
+      <div class="fw-bold mb-3">{{ request.user.username }}</div>
+      <a href="#" class="btn btn-outline-primary btn-sm w-100 mb-2">ویرایش پروفایل</a>
+      <a href="{% url 'logout' %}" class="btn btn-danger btn-sm w-100">خروج</a>
+    </div>
+  </div>
+
+  <div class="col-lg-9">
+    <div class="card p-3">
+      <h5 class="mb-3">خلاصه فعالیت‌ها</h5>
+      <p class="text-muted">اینجا آیتم‌هایی مثل درخواست‌های شیفت، شیفت‌های تأیید شده و پیشنهادهای جدید نمایش داده می‌شود.</p>
+      <!-- نمونه کارت‌ها -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="border rounded p-3">
+            <h6>شیفت‌های فعال</h6>
+            <p class="display-6 m-0">۳</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="border rounded p-3">
+            <h6>درخواست‌های در انتظار</h6>
+            <p class="display-6 m-0">۱</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

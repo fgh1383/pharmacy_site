@@ -1,0 +1,50 @@
+{% extends "base/base.html" %}
+
+{% block title %}ثبت داروخانه جدید{% endblock %}
+
+{% block hero %}
+<div class="mt-4">
+    <h2 class="fw-bold">ثبت داروخانه جدید</h2>
+    <p class="text-muted">لطفاً اطلاعات داروخانه را به دقت وارد کنید تا بتوانید شیفت‌های خود را مدیریت کنید.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4">
+    <form method="POST" class="needs-validation" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <div class="form-text">{{ field.help_text }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-lg">ثبت داروخانه</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Bootstrap validation
+    (function () {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        Array.from(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+{% endblock %}

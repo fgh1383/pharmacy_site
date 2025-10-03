@@ -1,0 +1,26 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}داروخانه‌های من{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">داروخانه‌های من</h2>
+
+<a href="{% url 'pharmacies:create_pharmacy' %}" class="btn btn-custom mb-3">افزودن داروخانه جدید</a>
+
+<div class="row">
+    {% for pharmacy in pharmacies %}
+        <div class="col-md-6">
+            <div class="card box-shadow-hover p-3">
+                <h4>{{ pharmacy.name }}</h4>
+                <p><strong>شماره تماس:</strong> {{ pharmacy.phone }}</p>
+                <p><strong>آدرس:</strong> {{ pharmacy.address }}</p>
+                <p><strong>تاریخ ثبت:</strong> {{ pharmacy.created_at|date:"Y/m/d H:i" }}</p>
+                <a href="{% url 'pharmacies:create_shift' pharmacy.id %}" class="btn btn-custom">افزودن شیفت</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>شما هنوز داروخانه‌ای ثبت نکرده‌اید.</p>
+    {% endfor %}
+</div>
+{% endblock %}
