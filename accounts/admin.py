@@ -1,22 +1,11 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import User
+from .models import CustomUser, Pharmacist, Pharmacy
 
-
-@admin.register(User)
+@admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
-    fieldsets = (
-        *UserAdmin.fieldsets,
-        (
-            'اطلاعات اضافی',
-            {
-                'fields': (
-                    'phone',
-                    'telegram',
-                    'national_medical_id',
-                    'is_pharmacist',
-                    'is_pharmacy_owner',
-                )
-            },
-        ),
+    model = CustomUser
+    fieldsets = UserAdmin.fieldsets + (
+        (None, {'fields': ('role','phone_number','telegram','national_code','medical_code','is_verified')}),
     )
+    list_display = ('username','email','role','phone_number','is_verified')

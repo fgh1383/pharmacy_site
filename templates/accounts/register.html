@@ -1,53 +1,75 @@
 {% extends "base/base.html" %}
 {% load static %}
 
-{% block title %}ثبت‌نام | وبسایت داروخانه{% endblock %}
+{% block title %}ثبت‌نام | سامانه کاریابی داروسازان{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
+<div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-6 col-md-8">
-            <div class="card box-shadow-hover p-4">
-                <h2 class="text-center mb-4">ثبت‌نام در وبسایت</h2>
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h2 class="text-center mb-4 fw-bold text-primary">ثبت‌نام کاربر جدید</h2>
 
-                <form method="POST">
+                <form method="POST" novalidate>
                     {% csrf_token %}
+                    
                     {% for field in form %}
                         <div class="mb-3">
-                            <label class="form-label">{{ field.label }}</label>
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
                             {{ field }}
                             {% if field.help_text %}
                                 <small class="form-text text-muted">{{ field.help_text }}</small>
                             {% endif %}
                             {% for error in field.errors %}
-                                <div class="text-danger">{{ error }}</div>
+                                <div class="text-danger small">{{ error }}</div>
                             {% endfor %}
                         </div>
                     {% endfor %}
 
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" id="is_pharmacist" name="is_pharmacist" value="true">
-                        <label class="form-check-label" for="is_pharmacist">
-                            ثبت‌نام به عنوان داروساز
-                        </label>
+                    <!-- 🎯 انتخاب نقش کاربر -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold d-block mb-2">نقش خود را انتخاب کنید:</label>
+                        <div class="d-flex flex-column gap-2">
+                            <label class="form-check-label border rounded-3 p-2 hover-bg-light">
+                                <input class="form-check-input me-2" type="radio" name="role" value="pharmacist" required>
+                                داروساز (نیاز به کد نظام پزشکی)
+                            </label>
+                            <label class="form-check-label border rounded-3 p-2 hover-bg-light">
+                                <input class="form-check-input me-2" type="radio" name="role" value="technical_manager">
+                                مسئول فنی
+                            </label>
+                            <label class="form-check-label border rounded-3 p-2 hover-bg-light">
+                                <input class="form-check-input me-2" type="radio" name="role" value="founder">
+                                مؤسس داروخانه
+                            </label>
+                            <label class="form-check-label border rounded-3 p-2 hover-bg-light">
+                                <input class="form-check-input me-2" type="radio" name="role" value="technician">
+                                تکنسین دارویی
+                            </label>
+                        </div>
+                        <div class="form-text mt-1 text-muted small">
+                            نقش شما در سیستم تعیین‌کننده نوع دسترسی‌ها و امکانات است.
+                        </div>
                     </div>
 
-                    <div class="form-check mb-4">
-                        <input class="form-check-input" type="checkbox" id="is_pharmacy_owner" name="is_pharmacy_owner" value="true">
-                        <label class="form-check-label" for="is_pharmacy_owner">
-                            ثبت‌نام به عنوان صاحب داروخانه
-                        </label>
-                    </div>
-
-                    <button type="submit" class="btn btn-custom w-100">ثبت‌نام</button>
+                    <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold py-2">
+                        ثبت‌نام
+                    </button>
                 </form>
 
-                <p class="text-center mt-3">
-                    حساب کاربری دارید؟ 
-                    <a href="{% url 'accounts:login' %}">ورود</a>
+                <p class="text-center mt-3 mb-0">
+                    حساب کاربری دارید؟
+                    <a href="{% url 'accounts:login' %}" class="text-decoration-none fw-semibold">ورود</a>
                 </p>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .hover-bg-light:hover {
+        background-color: #f8f9fa;
+        transition: background 0.2s ease;
+    }
+</style>
 {% endblock %}

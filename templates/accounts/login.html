@@ -1,29 +1,67 @@
 {% extends "base/base.html" %}
 {% load static %}
 
-{% block title %}ورود | وبسایت داروخانه{% endblock %}
+{% block title %}ورود به حساب کاربری | سامانه کاریابی داروسازان{% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card box-shadow-hover p-4">
-                <h2 class="text-center mb-4">ورود به حساب کاربری</h2>
-                <form method="POST">
+        <div class="col-lg-5 col-md-7">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h2 class="text-center mb-4 fw-bold text-primary">ورود به حساب کاربری</h2>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" novalidate>
                     {% csrf_token %}
                     <div class="mb-3">
-                        <label for="username" class="form-label">نام کاربری یا ایمیل</label>
-                        <input type="text" class="form-control" id="username" name="username" required>
+                        <label for="username" class="form-label fw-semibold">نام کاربری یا ایمیل</label>
+                        <input type="text" class="form-control rounded-3" id="username" name="username" placeholder="مثلاً dr.ahmadi یا example@email.com" required>
                     </div>
+
                     <div class="mb-3">
-                        <label for="password" class="form-label">رمز عبور</label>
-                        <input type="password" class="form-control" id="password" name="password" required>
+                        <label for="password" class="form-label fw-semibold">رمز عبور</label>
+                        <input type="password" class="form-control rounded-3" id="password" name="password" placeholder="رمز عبور خود را وارد کنید" required>
                     </div>
-                    <button type="submit" class="btn btn-custom w-100">ورود</button>
+
+                    <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold py-2 mt-2">
+                        ورود
+                    </button>
                 </form>
-                <p class="text-center mt-3">حساب کاربری ندارید؟ <a href="{% url 'accounts:register' %}">ثبت‌نام</a></p>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">حساب کاربری ندارید؟</small>
+                    <a href="{% url 'accounts:register' %}" class="text-decoration-none fw-semibold ms-1">
+                        ثبت‌نام کنید
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+    }
+    .btn-primary:hover {
+        background-color: #0069d9;
+        transition: background 0.2s ease;
+    }
+    .card {
+        animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
 {% endblock %}
